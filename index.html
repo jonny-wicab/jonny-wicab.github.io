@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html data-bs-theme="dark">
+<!-- <html data-bs-theme="dark"> -->
+
+<head>
+    <meta charset='utf-8'>
+    <meta http-equiv='X-UA-Compatible' content='IE=edge'>
+    <title>Portfolio</title>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel='stylesheet' type='text/css' media='screen' href='css/main.css'>
+</head>
+
+<body>
+    <div class="d-flex justify-content-end p-3">
+        <div class="form-check form-switch">
+            <input class="form-check-input" type="checkbox" role="switch" id="switchCheckTheme">
+            <label class="form-check-label text-capitalize" for="switchCheckTheme" id="labelTheme">Light</label>
+        </div>
+    </div>
+    <div class="d-flex justify-content-center m-5">
+
+        <div id="mainDivContenido">
+            <div class="d-flex flex-column flex-md-row gap-4">
+                <div class="d-flex flex-column w-75" id="div-contenido-perfil-profesional">
+                    <label id="labelNombreDev">Jonny Wicab</label>
+                    <label id="labelRolDev">Desarrollador full stack</label>
+                    <div class="mt-5">
+                        <p class="justify mt-auto">
+                            Este portfolio presenta componentes de interfaz desarrollados en JavaScript, mostrando parte
+                            de mi experiencia en frontend, la cual complementa mi trabajo en lógica de backend y en el
+                            desarrollo de sistemas en producción.
+                            La colección ofrece ejemplos representativos de componentes de JavaScript, como una
+                            demostración de ciertas técnicas de interfaz, con un enfoque técnico.
+                        </p>
+                    </div>
+                </div>
+                <div class="d-flex justify-content-center align-items-center w-25" id="divContenedorIconoSlash">
+                    <i class="bi bi-code-slash" id="icon-slash"></i>
+                </div>
+            </div>
+
+
+            <label class="titulo-encabezados">Dashboard</label>
+            <p class="justify mt-auto">
+                Entorno de prueba que ilustra cómo algunos de los componentes desarrollados funcionan juntos dentro de
+                un escenario realista.
+            </p>
+            <button class="btn-p mt-auto" type="button" class="btn btn-primary" data-bs-toggle="modal"
+                data-bs-target="#staticBackdropTemplate">Ver demo</button>
+            <br>
+            <label class="titulo-encabezados mt-5">Ejemplos de componentes UI</label>
+            <p class="justify mt-auto">
+                Este set de componentes fue creado con un enfoque modular y desacoplado, ofreciendo ejemplos funcionales
+                que muestran mi aproximación a soluciones reutilizables en JavaScript.
+            </p>
+
+            <div class="d-flex flex-column flex-md-row gap-5 mt-5">
+                <div class="card-proyecto border p-3">
+                    <div class="d-flex flex-column h-100">
+                        <div class="d-flex flex-row gap-2">
+                            <i class="bi bi-rocket-takeoff"></i>
+                            MenuContext
+                        </div>
+                        <div class="d-flex justify-content-center align-items-center contenedor-icono-card">
+                            <i class="bi bi-puzzle icono-play-video"></i>
+                        </div>
+                        <p class="justify mt-auto">
+                            Componente JS reutilizable para crear menús contextuales dinámicos y personalizables
+                        </p>
+                        <button class="btn-p mt-auto" type="button" class="btn btn-primary" data-bs-toggle="modal"
+                            data-bs-target="#staticBackdropMenuContext">Ver demo</button>
+                    </div>
+                </div>
+
+                <div class="card-proyecto border p-3 border p-3">
+                    <div class="d-flex flex-column h-100">
+                        <div class="d-flex flex-row gap-2">
+                            <i class="bi bi-rocket-takeoff"></i>
+                            Tabla editable
+                        </div>
+                        <div class="d-flex justify-content-center align-items-center contenedor-icono-card">
+                            <i class="bi bi-puzzle icono-play-video"></i>
+                        </div>
+                        <p class="justify mt-auto">
+                            Componente de tabla editable que permite navegar entre celdas con teclado y modificar su
+                            contenido.
+                        </p>
+                        <button class="btn-p mt-auto" type="button" class="btn btn-primary" data-bs-toggle="modal"
+                            data-bs-target="#staticBackdropTabla">Ver demo</button>
+                    </div>
+                </div>
+
+                <div class="card-proyecto border p-3">
+                    <div class="d-flex flex-column h-100">
+                        <div class="d-flex flex-row gap-2">
+                            <i class="bi bi-rocket-takeoff"></i>
+                            Toast
+                        </div>
+                        <div class="d-flex justify-content-center align-items-center contenedor-icono-card">
+                            <i class="bi bi-puzzle icono-play-video"></i>
+                        </div>
+                        <p class="justify mt-auto">
+                            Sistema de notificaciones flotantes con soporte para múltiples instancias simultáneas.
+                        </p>
+                        <button class="btn-p mt-auto" type="button" class="btn btn-primary" data-bs-toggle="modal"
+                            data-bs-target="#staticBackdropToast">Ver demo</button>
+                    </div>
+                </div>
+
+            </div>
+
+
+
+            <div class="d-flex flex-column flex-md-row gap-5 mt-5">
+
+                <div class="card-proyecto border p-3">
+                    <div class="d-flex flex-column h-100">
+                        <div class="d-flex flex-row gap-2">
+                            <i class="bi bi-rocket-takeoff"></i>
+                            Paginación
+                        </div>
+                        <div class="d-flex justify-content-center align-items-center contenedor-icono-card">
+                            <i class="bi bi-puzzle icono-play-video"></i>
+                        </div>
+                        <p class="justify mt-auto">
+                            Componente de paginación configurable y adaptable a cualquier cantidad de resultados.
+                        </p>
+
+                        <button class="btn-p mt-auto" type="button" class="btn btn-primary" data-bs-toggle="modal"
+                            data-bs-target="#staticBackdropPaginacion">Ver demo</button>
+                    </div>
+                </div>
+                <div class="card-proyecto border p-3">
+                    <div class="d-flex flex-column h-100">
+                        <div class="d-flex flex-row gap-2">
+                            <i class="bi bi-rocket-takeoff"></i>
+                            Tooltip
+                        </div>
+                        <div class="d-flex justify-content-center align-items-center contenedor-icono-card">
+                            <i class="bi bi-puzzle icono-play-video"></i>
+                        </div>
+                        <p class="justify mt-auto">
+                            Sistema de tooltips configurables con soporte para contenido HTML y sin dependencias
+                            externas.
+                        </p>
+                        <button class="btn-p mt-auto" type="button" class="btn btn-primary" data-bs-toggle="modal"
+                            data-bs-target="#staticBackdrop">Ver demo</button>
+                    </div>
+                </div>
+
+                <div class="card-proyecto border p-3">
+                    <div class="d-flex flex-column h-100">
+                        <div class="d-flex flex-row gap-2">
+                            <i class="bi bi-rocket-takeoff"></i>
+                            InputNumber
+                        </div>
+                        <div class="d-flex justify-content-center align-items-center contenedor-icono-card">
+                            <i class="bi bi-puzzle icono-play-video"></i>
+                        </div>
+                        <p class="justify mt-auto">
+                            Componente para formateo automático de valores numéricos en tiempo real sin dependencias
+                            externas.
+                        </p>
+                        <button class="btn-p mt-auto" type="button" class="btn btn-primary" data-bs-toggle="modal"
+                            data-bs-target="#staticBackdropProgressBar">Ver demo</button>
+                    </div>
+                </div>
+            </div>
+            <label class="titulo-encabezados">Mi enfoque</label>
+            <p class="justify mt-auto">
+                Este portfilio se centra en componentes UI desarrollados en JavaScript, creados con un enfoque modular
+                reutilizable. Procuro aplicar buenas prácticas, diseñar soluciones adaptables al contexto y mantener
+                siempre una actitud de aprendizaje y mejora continua.
+            </p>
+        </div>
+    </div>
+
+
+
+    <!-- VENTANAS MODALES -->
+    <div class="modal fade" id="staticBackdropTemplate" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="staticBackdropLabel">Dashboard</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="d-flex flex-lg-row flex-column gap-1">
+                        <div class="w-75 width100Im p-3">
+                            <div class="d-flex flex-column">
+                                <video controls muted loop playsinline width="100%" id="video-1">
+                                    <source src="videos/template.webm" type="video/webm">
+                                    Tu navegador no soporta videos HTML5.
+                                </video>
+                                <div>
+                                    <a href="https://www.figma.com/proto/TnmE20W7iEB0fnxTphMui6/Dashboard-UI---Demo?node-id=1-2&t=0Af2X8sZgVjNR0Dw-1&scaling=scale-down&content-scaling=fixed"
+                                        target="_blank" class="figma-link mt-3">
+                                        <img src="img/Figma Icon (Full-color).png" alt="Figma" width="34" height="44"
+                                            class="figma-logo">
+                                        Ver diseño en Figma
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="w-25 width100Im">
+                            <div class="d-flex flex-column">
+                                <ul class="nav nav-tabs" style="font-size: 12px;">
+                                    <li class="nav-item">
+                                        <a class="nav-link active" data-bs-toggle="tab" href="#concepto"
+                                            aria-current="page">Concepto</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" data-bs-toggle="tab" href="#tecnologias">Librerias y
+                                            Componentes</a>
+                                    </li>
+                                </ul>
+
+                                <div class="tab-content" style="font-size: 12px; padding-top: 10px;">
+                                    <div class="tab-pane fade show active" id="concepto">
+                                        <h6>Dashboard – Demostración de Componentes</h6>
+
+                                        <p>
+                                            Este dashboard es una demostración visual del uso e integración de
+                                            componentes desarrollados,
+                                            utilizando <strong>datos estáticos de ejemplo</strong>.
+                                            Su objetivo es mostrar cómo estos componentes se presentan y se relacionan
+                                            dentro de una interfaz completa.
+                                        </p>
+
+                                        <p>En el video se puede ver:</p>
+
+                                        <ul>
+                                            <li>
+                                                <strong>Tablas dinámicas</strong> para pedidos y clientes, con filtros
+                                                por país y navegación por columnas.
+                                            </li>
+                                            <li>
+                                                <strong>Gráficos y métricas clave</strong>, que reaccionan a la
+                                                interacción del usuario.
+                                            </li>
+                                            <li>
+                                                <strong>Cards de resumen</strong> con indicadores generales.
+                                            </li>
+                                            <li>
+                                                <strong>Listado de órdenes</strong> con opciones de filtrado y
+                                                ordenamiento.
+                                            </li>
+                                        </ul>
+
+                                        <p>
+                                            Los datos no provienen de una fuente real ni de una API, sino que fueron
+                                            creados únicamente con fines
+                                            demostrativos para mostrar el comportamiento de los componentes.
+                                        </p>
+                                    </div>
+                                    <div class="tab-pane fade" id="tecnologias"
+                                        style="height: 511px;overflow-y: scroll;">
+                                        <h5>Librerías externas</h5>
+                                        <ul>
+                                            <li>
+                                                <strong>Chart.js</strong> — Librería utilizada para la visualización de
+                                                gráficos y métricas
+                                                dentro del dashboard.
+                                            </li>
+                                            <li>
+                                                <strong>Bootstrap 5.3.8</strong> — Framework CSS empleado para la
+                                                estructura visual.
+                                            </li>
+                                        </ul>
+
+                                        <h5>Componentes desarrollados desde cero</h5>
+                                        <ul>
+                                            <li>
+                                                <strong>MenuContext.js</strong> — Librería desarrollada para la
+                                                implementación
+                                                de menús
+                                                contextuales.
+                                            </li>
+                                            <li>
+                                                <strong>EditTable.js</strong> — Componente desarrollado para la edición
+                                                dinámica de datos
+                                                dentro de tablas.
+                                            </li>
+                                            <li>
+                                                <strong>Toast.js</strong> — Componente desarrollado como librería
+                                                reutilizable para la
+                                                gestión de notificaciones.
+                                            </li>
+                                            <li>
+                                                <strong>Paginacion.js</strong> — Librería desarrollada para la
+                                                paginación de
+                                                datos en tablas y
+                                                listados.
+                                            </li>
+                                            <li>
+                                                <strong>ProgressBar.js</strong> — Componente reutilizable para la
+                                                representación visual
+                                                del progreso y estados.
+                                            </li>
+                                        </ul>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="staticBackdropLabel">Tooltip</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <video controls muted loop playsinline width="100%" id="video-1">
+                        <source src="videos/tooltip.webm" type="video/webm">
+                        Tu navegador no soporta videos HTML5.
+                    </video>
+                </div>
+                <div class="modal-footer">
+                    <!-- <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button> -->
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="staticBackdropToast" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="staticBackdropLabel">Toast</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <video controls muted loop playsinline width="100%">
+                        <source src="videos/toast.webm" type="video/webm">
+                        Tu navegador no soporta videos HTML5.
+                    </video>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="staticBackdropPaginacion" data-bs-backdrop="static" data-bs-keyboard="false"
+        tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="staticBackdropLabel">Paginación</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <video controls muted loop playsinline width="100%">
+                        <source src="videos/paginacion.webm" type="video/webm">
+                        Tu navegador no soporta videos HTML5.
+                    </video>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="staticBackdropTabla" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="staticBackdropLabel">Tabla editable</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <video controls muted loop playsinline width="100%">
+                        <source src="videos/editcel.webm" type="video/webm">
+                        Tu navegador no soporta videos HTML5.
+                    </video>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="staticBackdropMenuContext" data-bs-backdrop="static" data-bs-keyboard="false"
+        tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="staticBackdropLabel">MenuContext</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <video controls muted loop playsinline width="100%">
+                        <source src="videos/menucontext.webm" type="video/webm">
+                        Tu navegador no soporta videos HTML5.
+                    </video>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="staticBackdropProgressBar" data-bs-backdrop="static" data-bs-keyboard="false"
+        tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="staticBackdropLabel">InputNumber</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <video controls muted loop playsinline width="100%">
+                        <source src="videos/inputNumber.webm" type="video/webm">
+                        Tu navegador no soporta videos HTML5.
+                    </video>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <script src="js/MainScript.js"></script>
+</body>
+
+</html>
