@@ -5,6 +5,7 @@ const MainScript = function () {
         htmlTag: document.documentElement
     };
     let handler = {
+
         setConfigVideo: function () {
             
             document.addEventListener('DOMContentLoaded', () => {

@@ -1,0 +1,166 @@
+body {
+    font-family: "Open Sans", sans-serif;
+}
+
+[data-bs-theme="dark"] {
+    --bs-body-bg: #222222;
+}
+
+[data-bs-theme="light"] button {
+    background-color: #DBDBDB;
+}
+
+.card-proyecto {
+    width: 400px;
+}
+
+#mainDivContenido {
+    max-width: 1186px;
+}
+
+#labelNombreDev {
+    font-size: 34px;
+    font-weight: bold;
+}
+
+#divContenedorIconoSlash {
+    width: 600px;
+    height: 205px;
+    background-color: #2D2D2D;
+}
+
+#icon-slash {
+    font-size: 98px;
+    color: #565656;
+}
+
+.titulo-encabezados {
+    font-size: 29px;
+    margin-top: 43px;
+    margin-bottom: 20px;
+}
+
+.icono-play-video {
+    font-size: 81px;
+    color: #464646;
+}
+
+.btn-p {
+    background-color: white;
+    color: black;
+    border: 0px;
+    padding: 10px;
+    width: 200px;
+}
+
+.btn-p:hover {
+    background-color: #DBDBDB;
+}
+
+.justify {
+    text-align: justify;
+}
+
+.form-check-input:checked {
+    background-color: #697280;
+    border-color: #758092;
+}
+
+video {
+    border-radius: 10px;
+}
+
+.nav-link {
+    padding: 5px;
+}
+
+[data-bs-theme="light"] .contenedor-icono-card {
+    background-color: #e6e6e6;
+}
+
+[data-bs-theme="dark"] .contenedor-icono-card {
+    background-color: #2b2b2b;
+}
+
+[data-bs-theme="light"] #divContenedorIconoSlash {
+    background-color: #d5d6d6;
+}
+
+[data-bs-theme="light"] .bi-code-slash {
+    color: #212529;
+}
+
+[data-bs-theme="dark"] .bi-code-slash {
+    color: #f8f9fa;
+}
+
+[data-bs-theme="dark"] .modal-header {
+    background-color: #202020 !important;
+    color: white !important;
+}
+
+.modal-content {
+    border-radius: 0px !important;
+}
+
+.modal-header {
+    padding-left: 10px;
+    padding-top: 3px;
+    padding-bottom: 3px;
+    background-color: #f3f7fa;
+    border-radius: 0px;
+    color: #555;
+}
+
+.figma-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: none;
+  color: #222; /* texto oscuro para fondo claro */
+  background-color: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.1);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.figma-link:hover,
+.figma-link:focus {
+  background-color: #222;
+  color: #fff;
+}
+
+.figma-logo {
+  width: 24px;
+  height: 24px;
+  margin-right: 8px;
+  vertical-align: middle;
+  filter: none; /* usa logo color original */
+}
+
+
+@media screen and (max-width:991px) {
+    .width100Im {
+        width: 100% !important;
+    }
+}
+
+@media screen and (max-width:767px) {
+
+
+    #divContenedorIconoSlash {
+        width: 100% !important;
+    }
+
+    #div-contenido-perfil-profesional {
+        width: 100% !important;
+    }
+}
+
+@media screen and (max-width:1194px) {
+    .card-proyecto {
+        width: 100%;
+    }
+}
