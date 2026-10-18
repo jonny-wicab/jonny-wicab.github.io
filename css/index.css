@@ -123,10 +123,9 @@ html {
 }
 
 #divContenidoNav {
-    margin-top: 40px;
     height: 100vh;
     display: flex;
-
+    align-items: center;
     justify-content: center;
 }
 
@@ -293,8 +292,37 @@ html {
     color: #C2C2C2;
 }
 
+.sobre-mi-items {
+    margin-top: auto;
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+}
+
+.sobre-mi-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+}
+
+.item-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    opacity: 0.6;
+}
+
+.sobre-mi-item h3 {
+    margin: 0;
+    font-size: clamp(1rem, 1.5vw, 1.25rem);
+    font-weight: 500;
+}
+
 #asideFrase {
-    font-size: clamp(2rem, 5vw, 4rem);
+    font-size: clamp(2rem, 5vw, 2rem);
     line-height: 1.1;
     overflow-wrap: break-word;
 }
@@ -398,9 +426,21 @@ html {
     #navOpciones .item:hover {
         opacity: 0.7;
     }
+
+    .sobre-mi-items {
+        gap: 1.5rem;
+    }
 }
 
-
+@media (max-width: 540px) {
+ 
+  .sobre-mi-items {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding-top: 3rem;
+    margin-top: 3rem;
+  }
+}
 
 .item {
     text-decoration: none;
