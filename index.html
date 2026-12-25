@@ -401,7 +401,18 @@
                 <i class="punto"></i>
                 <span>menucontext.js</span>
               </figcaption>
-<pre tabindex="0"><code class="language-javascript">// Pega aquí tu fragmento de implementación de MenuContext</code></pre>
+	      <pre tabindex="0">
+		<code class="language-javascript">
+let menuContext = new MenuContext("id_elemento");	
+menuContext.agregarElemento(
+    {
+	tipo : MenuContext.OPTION,
+	texto : "texto"
+    }
+)
+menuContext.init();
+		</code>
+	      </pre>
             </figure>
             <button type="button" class="boton-enlace boton-demo"
               data-video="videos/menucontext.webm"
@@ -453,7 +464,16 @@
                 <i class="punto"></i>
                 <span>ventana.js</span>
               </figcaption>
-<pre tabindex="0"><code class="language-javascript">// Pega aquí tu fragmento de implementación de Ventana</code></pre>
+	      <pre tabindex="0">
+		<code class="language-javascript">
+let win = new Win();
+win.setTitulo(`Ventana de ejemplo`);
+win.setWidth(`800px`);
+win.setHeight(`500px`);
+win.setBody(`Contenido de la ventana.`);
+win.init();
+		</code>
+	      </pre>
             </figure>
             <button type="button" class="boton-enlace boton-demo"
               data-video="videos/ventana.webm"
@@ -505,7 +525,12 @@
                 <i class="punto"></i>
                 <span>formatear-numeros.js</span>
               </figcaption>
-<pre tabindex="0"><code class="language-javascript">// Pega aquí tu fragmento de implementación de Formatear Números</code></pre>
+	      <pre tabindex="0">
+<code class="language-javascript">
+ let inputNumber = new InputNumber('input');
+ inputNumber.init();
+</code>
+	      </pre>
             </figure>
             <button type="button" class="boton-enlace boton-demo"
               data-video="videos/inputNumber.webm"
