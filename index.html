@@ -1,443 +1,706 @@
 <!DOCTYPE html>
-
-<html lang='en'>
+<html lang="es" data-bs-theme="dark">
 
 <head>
-    <meta charset='utf-8'>
-    <meta name='viewport' content='width=device-width, initial-scale=1'>
-    <title>Portfolio</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel='stylesheet' href='css/index.css'>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jonny Wicab — Desarrollador Full-Stack</title>
+  <meta name="description"
+    content="Portfolio de Jonny Wicab, desarrollador Full-Stack e Ingeniero en Sistemas. Proyectos con Java, Spring Boot y Angular, y librerías propias en JavaScript.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Jonny Wicab — Desarrollador Full-Stack">
+  <meta property="og:description"
+    content="Proyectos con Java, Spring Boot y Angular, y librerías propias en JavaScript puro.">
+  <meta name="theme-color" content="#0a0c10">
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230a0c10'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial,sans-serif' font-weight='800' font-size='28' fill='%237f9bff'%3EJW%3C/text%3E%3C/svg%3E">
+
+  <!--
+    Este script va en el <head> a propósito: se ejecuta antes de pintar la página,
+    así no hay un parpadeo del tema equivocado ni del contenido antes de la intro.
+  -->
+  <script>
+    const html = document.documentElement;
+    html.classList.add('js');
+
+    // Tema: el guardado por el usuario o, si no hay, el del sistema.
+    const temaGuardado = localStorage.getItem('tema');
+    const sistemaEnClaro = window.matchMedia('(prefers-color-scheme: light)').matches;
+    if (temaGuardado) {
+      html.setAttribute('data-bs-theme', temaGuardado);
+    } else if (sistemaEnClaro) {
+      html.setAttribute('data-bs-theme', 'light');
+    }
+
+    // Intro: solo la primera vez en la sesión y si el usuario no pidió reducir animaciones.
+    const introYaVista = sessionStorage.getItem('introVista') === 'si';
+    const reducirAnimaciones = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!introYaVista && !reducirAnimaciones) {
+      html.classList.add('con-intro');
+    }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+  <link rel="stylesheet" href="css/styles.css">
 </head>
 
 <body>
-    <div class="screen">
-        <nav id="nav">
-            <div id="navNombreDev" class="fs-40">
-                Jonny Wicab
-                <div id="navSubtitulo" class="fs-18">
-                    &lt;Ingeniero en sistemas&gt;
-                </div>
-            </div>
 
-            <input type="checkbox" id="menu-toggle">
-            <label for="menu-toggle" class="hamburguesa">☰</label>
-
-            <div id="navOpciones" class="fs-18">
-                <a href="#proyectos" class="item">Proyectos</a>
-                <a href="#sobre-mi" class="item">Sobre mí</a>
-                <a href="#habilidades" class="item">Habilidades y Herramientas</a>
-            </div>
-        </nav>
-        <div id="divContenidoNav">
-            <div>
-                <div class="fs-100 tituloFullStack">
-                    Desarrollador<div>Full-Stack</div>
-                </div>
-                <div id="divDescripcionFullStack" class="fs-24">
-                    Soy desarrollador Full Stack y me especializo en <strong>crear, evolucionar y mejorar</strong>
-                    soluciones de
-                    software. Me interesa construir <strong>sistemas sólidos, eficientes y bien
-                        estructurados</strong>, combinando experiencia técnica con una visión práctica de los problemas.
-                </div>
-            </div>
-        </div>
+  <!-- ============ INTRO ============ -->
+  <div id="intro" class="intro" aria-hidden="true">
+    <div class="intro-nombre">
+      <span style="--orden:0">J</span>
+      <span style="--orden:1">o</span>
+      <span style="--orden:2">n</span>
+      <span style="--orden:3">n</span>
+      <span style="--orden:4">y</span>
+      <span style="--orden:5">&nbsp;</span>
+      <span style="--orden:6">W</span>
+      <span style="--orden:7">i</span>
+      <span style="--orden:8">c</span>
+      <span style="--orden:9">a</span>
+      <span style="--orden:10">b</span>
     </div>
-    <div class="screen divProyectos">
-        <div class="fs-40" id="proyectos">Proyectos</div>
-        <div class="fs-24">Asistente de Análisis de Ventas con LLM y Tool Calling</div>
-        <div class="fs-16">
-            Implementación de un asistente conversacional basado en un LLM local, con capacidad de invocar herramientas
-            para ejecutar consultas sobre una base de datos MySQL y obtener información estructurada.
-        </div>
+    <div class="intro-linea"></div>
+    <div class="intro-rol">Desarrollador Full-Stack</div>
+  </div>
 
-        <!-- <div class="phone-mockup">
-            <video controls muted loop playsinline id="video-1">
-                <source src="videos/template.webm" type="video/webm">
-                Tu navegador no soporta videos HTML5.
-            </video>
+  <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
 
-            <img class="phone-frame" src="imagenes/cell_frame.png" alt="Marco del celular">
-        </div> -->
+  <!-- ============ NAVEGACIÓN ============ -->
+  <header id="barra-navegacion" class="barra-navegacion">
+    <div class="container d-flex align-items-center justify-content-between h-100">
+      <a href="#inicio" class="marca">
+        Jonny Wicab
+        <small>&lt;Ingeniero en sistemas /&gt;</small>
+      </a>
 
+      <nav id="menu" class="menu" aria-label="Secciones">
+        <a href="#proyectos">Proyectos</a>
+        <a href="#librerias">Librerías</a>
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#habilidades">Habilidades</a>
+      </nav>
 
-        <div id="divPcFrame" class="phone-mockup">
-            <img class="phone-frame" src="img/framePreview.png" width="700">
-        </div>
+      <div class="d-flex align-items-center gap-2">
+        <button id="boton-tema" class="boton-icono" type="button" aria-label="Cambiar tema">
+          <svg class="icono-sol" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5" />
+            <path
+              d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+          </svg>
+          <svg class="icono-luna" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z" />
+          </svg>
+        </button>
+        <button id="boton-menu" class="boton-icono boton-menu d-lg-none" type="button" aria-label="Abrir menú"
+          aria-expanded="false" aria-controls="menu">
+          <span class="lineas-menu" aria-hidden="true">
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
 
-        <div class="d-flex-center-el">
-            <div class="btn-t" style="width: 20%;" data-bs-toggle="modal" data-bs-target="#staticAsistente">
-                <div>
-                    Ver demo
-                </div>
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
-                    class="bi bi-arrow-up-right" viewBox="0 0 16 16">
-                    <path fill-rule="evenodd"
-                        d="M14 2.5a.5.5 0 0 0-.5-.5h-6a.5.5 0 0 0 0 1h4.793L2.146 13.146a.5.5 0 0 0 .708.708L13 3.707V8.5a.5.5 0 0 0 1 0z" />
-                </svg>
-            </div>
-        </div>
+  <main id="contenido">
 
-        <div>
-            <label class="fs-24">Tech Stack</label>
-            <div id="divTechStack">
-                <div class="item-stack">
-                    <img src="img/javaLogo.png" width="50"> <label class="fs-16">Java</label>
-                </div>
-                <div class="item-stack">
-                    <img src="img/springboot.png" width="50"> <label class="fs-16">Spring Boot</label>
-                </div>
-                <div class="item-stack">
-                    <img src="img/angularLogo.png" width="50"> <label class="fs-16">Angular</label>
-                </div>
-                <div class="item-stack">
-                    <img src="img/IALogo.png" width="50"> <label class="fs-16">LLM Local</label>
-                </div>
-            </div>
-        </div>
-        <!-- <div class="btn-t">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-diagram-3"
-                viewBox="0 0 16 16">
-                <path fill-rule="evenodd"
-                    d="M6 3.5A1.5 1.5 0 0 1 7.5 2h1A1.5 1.5 0 0 1 10 3.5v1A1.5 1.5 0 0 1 8.5 6v1H14a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-1 0V8h-5v.5a.5.5 0 0 1-1 0V8h-5v.5a.5.5 0 0 1-1 0v-1A.5.5 0 0 1 2 7h5.5V6A1.5 1.5 0 0 1 6 4.5zM8.5 5a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5zM0 11.5A1.5 1.5 0 0 1 1.5 10h1A1.5 1.5 0 0 1 4 11.5v1A1.5 1.5 0 0 1 2.5 14h-1A1.5 1.5 0 0 1 0 12.5zm1.5-.5a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zm4.5.5A1.5 1.5 0 0 1 7.5 10h1a1.5 1.5 0 0 1 1.5 1.5v1A1.5 1.5 0 0 1 8.5 14h-1A1.5 1.5 0 0 1 6 12.5zm1.5-.5a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zm4.5.5a1.5 1.5 0 0 1 1.5-1.5h1a1.5 1.5 0 0 1 1.5 1.5v1a1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5zm1.5-.5a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5z" />
+    <!-- ============ HERO ============ -->
+    <section id="inicio" class="hero">
+      <div class="hero-fondo" aria-hidden="true">
+        <div class="hero-cuadricula"></div>
+        <div class="hero-resplandor"></div>
+      </div>
+
+      <div class="container position-relative">
+        <p class="antetitulo hero-entrada" style="--orden:0">Jonny Wicab — Ingeniero en Sistemas</p>
+
+        <h1 class="titulo-principal hero-entrada" style="--orden:1">
+          Desarrollador<br>
+          <span class="texto-degradado">Full-Stack.</span>
+        </h1>
+
+        <p class="texto-intro hero-entrada" style="--orden:2">
+          Me especializo en <strong>crear, evolucionar y mejorar</strong> soluciones de software. Me interesa
+          construir <strong>sistemas sólidos, eficientes y bien estructurados</strong>, combinando experiencia
+          técnica con una visión práctica de los problemas.
+        </p>
+
+        <div class="d-flex flex-wrap gap-3 mt-4 hero-entrada" style="--orden:3">
+          <a href="#proyectos" class="boton-principal">
+            Ver proyectos
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd"
+                d="M8 1a.5.5 0 0 1 .5.5v11.793l3.146-3.147a.5.5 0 0 1 .708.708l-4 4a.5.5 0 0 1-.708 0l-4-4a.5.5 0 0 1 .708-.708L7.5 13.293V1.5A.5.5 0 0 1 8 1" />
             </svg>
-            <div>
-                Ver arquitectura completa
-            </div>
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
-                class="bi bi-arrow-up-right" viewBox="0 0 16 16">
+          </a>
+          <a href="#librerias" class="boton-secundario">Librerías propias</a>
+        </div>
+
+        <ul class="hero-stack hero-entrada" style="--orden:4" aria-label="Tecnologías principales">
+          <li>Java</li>
+          <li>Spring Boot</li>
+          <li>Angular</li>
+          <li>JavaScript</li>
+          <li>MySQL</li>
+        </ul>
+      </div>
+
+      <a href="#proyectos" class="indicador-scroll" aria-label="Ir a proyectos">
+        <span>Scroll</span>
+        <i aria-hidden="true"></i>
+      </a>
+    </section>
+
+    <!-- ============ PROYECTO DESTACADO ============ -->
+    <section id="proyectos" class="seccion">
+      <div class="container">
+        <header class="encabezado-seccion revelar">
+          <span class="numero-seccion">01 — Proyectos</span>
+          <h2 class="titulo-seccion">Proyecto destacado</h2>
+        </header>
+
+        <div class="row g-4 g-lg-5 align-items-center">
+          <div class="col-lg-7 revelar">
+            <!-- Miniatura: el video detenido en el segundo 1. Al pulsar se abre la ventana. -->
+            <button type="button" class="marco-navegador superficie con-luz boton-demo"
+              data-video="videos/grabacion.webm"
+              data-titulo="Asistente de Análisis de Ventas"
+              data-proporcion="1920 / 1050"
+              data-miniatura="miniatura-asistente"
+              aria-label="Ver demo del Asistente de Análisis de Ventas">
+              <span class="barra-navegador" aria-hidden="true">
+                <i class="punto"></i>
+                <i class="punto"></i>
+                <i class="punto"></i>
+                <span class="direccion-navegador">Asistente de ventas</span>
+              </span>
+              <span id="miniatura-asistente" class="miniatura" style="aspect-ratio: 1920 / 1050">
+                <video src="videos/grabacion.webm#t=1" preload="metadata" muted playsinline tabindex="-1"
+                  aria-hidden="true"></video>
+                <span class="boton-play" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z" />
+                  </svg>
+                </span>
+              </span>
+            </button>
+          </div>
+
+          <div class="col-lg-5 revelar">
+            <span class="etiqueta">Proyecto Full-Stack</span>
+            <h3 class="titulo-proyecto">Asistente de Análisis de Ventas con LLM y Tool Calling</h3>
+            <p class="descripcion-proyecto">
+              Asistente conversacional basado en un LLM local, capaz de invocar herramientas para ejecutar
+              consultas sobre una base de datos MySQL y obtener información estructurada. Desarrollado de
+              principio a fin: backend, frontend e integración con el modelo.
+            </p>
+            <ul class="chips" aria-label="Tecnologías del proyecto">
+              <li>Java</li>
+              <li>Spring Boot</li>
+              <li>Angular</li>
+              <li>LLM local</li>
+              <li>MySQL</li>
+            </ul>
+            <button type="button" class="boton-principal boton-demo mt-4"
+              data-video="videos/grabacion.webm"
+              data-titulo="Asistente de Análisis de Ventas"
+              data-proporcion="1920 / 1050"
+              data-miniatura="miniatura-asistente">
+              Ver demo
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
                 <path fill-rule="evenodd"
-                    d="M14 2.5a.5.5 0 0 0-.5-.5h-6a.5.5 0 0 0 0 1h4.793L2.146 13.146a.5.5 0 0 0 .708.708L13 3.707V8.5a.5.5 0 0 0 1 0z" />
+                  d="M14 2.5a.5.5 0 0 0-.5-.5h-6a.5.5 0 0 0 0 1h4.793L2.146 13.146a.5.5 0 0 0 .708.708L13 3.707V8.5a.5.5 0 0 0 1 0z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Caso de estudio (borrador: revisar textos) -->
+        <div class="row g-3 caso-estudio">
+          <div class="col-md-6 col-xl-3 revelar">
+            <div class="tarjeta-caso superficie con-luz h-100">
+              <span class="rotulo">01 · Problema</span>
+              <p>
+                Obtener información de ventas suele exigir conocer la estructura de la base de datos y escribir
+                consultas SQL, o depender de reportes predefinidos.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-6 col-xl-3 revelar">
+            <div class="tarjeta-caso superficie con-luz h-100">
+              <span class="rotulo">02 · Solución</span>
+              <p>
+                Un asistente conversacional: el usuario pregunta en lenguaje natural y un LLM local interpreta la
+                pregunta e invoca herramientas que consultan la base de datos.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-6 col-xl-3 revelar">
+            <div class="tarjeta-caso superficie con-luz h-100">
+              <span class="rotulo">03 · Decisiones técnicas</span>
+              <p>
+                Modelo ejecutado en local y Tool Calling: el LLM no accede directamente a MySQL, sino que solicita
+                herramientas que el backend en Spring Boot ejecuta.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-6 col-xl-3 revelar">
+            <div class="tarjeta-caso superficie con-luz h-100">
+              <span class="rotulo">04 · Resultado</span>
+              <p>
+                Respuestas en lenguaje natural respaldadas por datos reales, con información estructurada y lista
+                para analizar.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Diagrama de arquitectura -->
+        <div class="arquitectura superficie revelar">
+          <div class="arquitectura-encabezado">
+            <span class="rotulo">Arquitectura</span>
+            <p>Flujo de una consulta, de la pregunta a la respuesta.</p>
+          </div>
+
+          <ol class="flujo">
+            <li class="nodo" style="--orden:0">
+              <span class="nodo-icono">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="16" rx="2.5" />
+                  <path d="M3 9h18M7 6.5h.01M10 6.5h.01" />
+                </svg>
+              </span>
+              <span class="nodo-texto">
+                <strong>Angular</strong>
+                <span>Interfaz de chat donde el usuario hace su pregunta</span>
+              </span>
+            </li>
+            <li class="nodo" style="--orden:1">
+              <span class="nodo-icono">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="7" rx="2" />
+                  <rect x="3" y="13" width="18" height="7" rx="2" />
+                  <path d="M7 7.5h.01M7 16.5h.01" />
+                </svg>
+              </span>
+              <span class="nodo-texto">
+                <strong>Spring Boot</strong>
+                <span>API que orquesta la conversación con el modelo</span>
+              </span>
+            </li>
+            <li class="nodo" style="--orden:2">
+              <span class="nodo-icono">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="6" y="6" width="12" height="12" rx="2" />
+                  <path d="M9.5 9.5h5v5h-5zM9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" />
+                </svg>
+              </span>
+              <span class="nodo-texto">
+                <strong>LLM local</strong>
+                <span>Interpreta la pregunta y decide qué herramienta usar</span>
+              </span>
+            </li>
+            <li class="nodo" style="--orden:3">
+              <span class="nodo-icono">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14.7 6.3a4 4 0 0 0 5 5L21 13l-8 8-3.5-3.5 8-8-1.3-1.3a4 4 0 0 1-5-5l2.5 2.5 2-.5.5-2z" />
+                  <path d="M3 21l6.5-6.5" />
+                </svg>
+              </span>
+              <span class="nodo-texto">
+                <strong>Tool Calling</strong>
+                <span>Ejecuta la herramienta que solicita el modelo</span>
+              </span>
+            </li>
+            <li class="nodo" style="--orden:4">
+              <span class="nodo-icono">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <ellipse cx="12" cy="5.5" rx="7.5" ry="3" />
+                  <path d="M4.5 5.5v13c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-13M4.5 12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3" />
+                </svg>
+              </span>
+              <span class="nodo-texto">
+                <strong>MySQL</strong>
+                <span>Base de datos con la información de ventas</span>
+              </span>
+            </li>
+          </ol>
+
+          <p class="arquitectura-retorno">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+              <path d="M3 3v5h5" />
             </svg>
-        </div> -->
-    </div>
-    <div class="screen">
-        <div class="fs-40">Librerias y Componentes</div>
-        <div class="fs-16">
-            Librerías y componentes propios desarrollados con JavaScript para demostrar modularidad, reutilización de
-            código y diseño de soluciones mantenibles.
+            Los resultados vuelven al modelo, que responde al usuario con información estructurada.
+          </p>
         </div>
-        <div class="divContenedorComponente">
-            <div class="divComponente">
-                <div class="divNumero fs-80">
-                    1
+      </div>
+    </section>
+
+    <!-- ============ LIBRERÍAS ============ -->
+    <section id="librerias" class="seccion">
+      <div class="container">
+        <header class="encabezado-seccion revelar">
+          <span class="numero-seccion">02 — Librerías</span>
+          <h2 class="titulo-seccion">Librerías y componentes</h2>
+          <p class="intro-seccion">
+            Librerías propias en JavaScript puro, escritas desde cero y sin dependencias externas. Cada una
+            resuelve un problema concreto con un enfoque modular, reutilizable y fácil de mantener.
+          </p>
+        </header>
+
+        <!-- Librería 1: MenuContext -->
+        <article class="libreria row g-4 g-lg-5 align-items-center">
+          <div class="col-lg-6 revelar">
+            <button type="button" class="tarjeta-miniatura superficie con-luz boton-demo"
+              data-video="videos/menucontext.webm"
+              data-titulo="MenuContext"
+              data-proporcion="1552 / 896"
+              data-miniatura="miniatura-menucontext"
+              aria-label="Ver demo de MenuContext">
+              <span id="miniatura-menucontext" class="miniatura" style="aspect-ratio: 1552 / 896">
+                <video src="videos/menucontext.webm#t=1" preload="metadata" muted playsinline tabindex="-1"
+                  aria-hidden="true"></video>
+                <span class="boton-play" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z" />
+                  </svg>
+                </span>
+              </span>
+            </button>
+          </div>
+          <div class="col-lg-6 revelar">
+            <div class="libreria-meta">
+              <span class="numero-libreria" aria-hidden="true">01</span>
+              <span class="etiqueta">Vanilla JS · 0 dependencias</span>
+            </div>
+            <h3 class="titulo-libreria">MenuContext</h3>
+            <p class="descripcion-libreria">
+              Componente JavaScript reutilizable para crear menús contextuales dinámicos y personalizables.
+            </p>
+            <figure class="bloque-codigo">
+              <figcaption class="barra-codigo">
+                <i class="punto"></i>
+                <i class="punto"></i>
+                <i class="punto"></i>
+                <span>menucontext.js</span>
+              </figcaption>
+<pre tabindex="0"><code class="language-javascript">// Pega aquí tu fragmento de implementación de MenuContext</code></pre>
+            </figure>
+            <button type="button" class="boton-enlace boton-demo"
+              data-video="videos/menucontext.webm"
+              data-titulo="MenuContext"
+              data-proporcion="1552 / 896"
+              data-miniatura="miniatura-menucontext">
+              Ver demo
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd"
+                  d="M14 2.5a.5.5 0 0 0-.5-.5h-6a.5.5 0 0 0 0 1h4.793L2.146 13.146a.5.5 0 0 0 .708.708L13 3.707V8.5a.5.5 0 0 0 1 0z" />
+              </svg>
+            </button>
+          </div>
+        </article>
+
+        <!-- Librería 2: Ventana (miniatura a la derecha en escritorio) -->
+        <article class="libreria row g-4 g-lg-5 align-items-center">
+          <div class="col-lg-6 order-lg-2 revelar">
+            <button type="button" class="tarjeta-miniatura superficie con-luz boton-demo"
+              data-video="videos/ventana.webm"
+              data-titulo="Ventana"
+              data-proporcion="1460 / 996"
+              data-miniatura="miniatura-ventana"
+              aria-label="Ver demo de Ventana">
+              <span id="miniatura-ventana" class="miniatura" style="aspect-ratio: 1460 / 996">
+                <video src="videos/ventana.webm#t=1" preload="metadata" muted playsinline tabindex="-1"
+                  aria-hidden="true"></video>
+                <span class="boton-play" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z" />
+                  </svg>
+                </span>
+              </span>
+            </button>
+          </div>
+          <div class="col-lg-6 revelar">
+            <div class="libreria-meta">
+              <span class="numero-libreria" aria-hidden="true">02</span>
+              <span class="etiqueta">Vanilla JS · 0 dependencias</span>
+            </div>
+            <h3 class="titulo-libreria">Ventana</h3>
+            <p class="descripcion-libreria">
+              Librería de ventanas modales para mostrar información en cuadros emergentes personalizables.
+            </p>
+            <figure class="bloque-codigo">
+              <figcaption class="barra-codigo">
+                <i class="punto"></i>
+                <i class="punto"></i>
+                <i class="punto"></i>
+                <span>ventana.js</span>
+              </figcaption>
+<pre tabindex="0"><code class="language-javascript">// Pega aquí tu fragmento de implementación de Ventana</code></pre>
+            </figure>
+            <button type="button" class="boton-enlace boton-demo"
+              data-video="videos/ventana.webm"
+              data-titulo="Ventana"
+              data-proporcion="1460 / 996"
+              data-miniatura="miniatura-ventana">
+              Ver demo
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd"
+                  d="M14 2.5a.5.5 0 0 0-.5-.5h-6a.5.5 0 0 0 0 1h4.793L2.146 13.146a.5.5 0 0 0 .708.708L13 3.707V8.5a.5.5 0 0 0 1 0z" />
+              </svg>
+            </button>
+          </div>
+        </article>
+
+        <!-- Librería 3: Formatear Números -->
+        <article class="libreria row g-4 g-lg-5 align-items-center">
+          <div class="col-lg-6 revelar">
+            <button type="button" class="tarjeta-miniatura superficie con-luz boton-demo"
+              data-video="videos/inputNumber.webm"
+              data-titulo="Formatear Números"
+              data-proporcion="1322 / 554"
+              data-miniatura="miniatura-numeros"
+              aria-label="Ver demo de Formatear Números">
+              <span id="miniatura-numeros" class="miniatura" style="aspect-ratio: 1322 / 554">
+                <video src="videos/inputNumber.webm#t=1" preload="metadata" muted playsinline tabindex="-1"
+                  aria-hidden="true"></video>
+                <span class="boton-play" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z" />
+                  </svg>
+                </span>
+              </span>
+            </button>
+          </div>
+          <div class="col-lg-6 revelar">
+            <div class="libreria-meta">
+              <span class="numero-libreria" aria-hidden="true">03</span>
+              <span class="etiqueta">Vanilla JS · 0 dependencias</span>
+            </div>
+            <h3 class="titulo-libreria">Formatear Números</h3>
+            <p class="descripcion-libreria">
+              Componente para el formateo automático de valores numéricos en tiempo real, sin dependencias externas.
+            </p>
+            <figure class="bloque-codigo">
+              <figcaption class="barra-codigo">
+                <i class="punto"></i>
+                <i class="punto"></i>
+                <i class="punto"></i>
+                <span>formatear-numeros.js</span>
+              </figcaption>
+<pre tabindex="0"><code class="language-javascript">// Pega aquí tu fragmento de implementación de Formatear Números</code></pre>
+            </figure>
+            <button type="button" class="boton-enlace boton-demo"
+              data-video="videos/inputNumber.webm"
+              data-titulo="Formatear Números"
+              data-proporcion="1322 / 554"
+              data-miniatura="miniatura-numeros">
+              Ver demo
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd"
+                  d="M14 2.5a.5.5 0 0 0-.5-.5h-6a.5.5 0 0 0 0 1h4.793L2.146 13.146a.5.5 0 0 0 .708.708L13 3.707V8.5a.5.5 0 0 0 1 0z" />
+              </svg>
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ SOBRE MÍ ============ -->
+    <section id="sobre-mi" class="seccion">
+      <div class="container">
+        <div class="row g-5 align-items-start">
+          <div class="col-lg-7">
+            <header class="encabezado-seccion revelar">
+              <span class="numero-seccion">03 — Sobre mí</span>
+              <h2 class="titulo-seccion">Sobre mí</h2>
+            </header>
+
+            <div class="sobre-mi-texto revelar">
+              <p>
+                Me interesa crear soluciones propias, explorar distintas formas de resolver problemas y construir
+                herramientas útiles.
+              </p>
+              <p>
+                La experiencia me ha llevado a valorar la arquitectura, la mantenibilidad y las decisiones técnicas
+                que permiten desarrollar sistemas sólidos y sostenibles a largo plazo.
+              </p>
+            </div>
+
+            <div class="row g-3 mt-2">
+              <div class="col-sm-4 revelar">
+                <div class="tarjeta-sobre-mi superficie con-luz h-100">
+                  <span class="rotulo">Interés</span>
+                  <h3>Diseño de software</h3>
                 </div>
-                <div class="divTituloDescripcionComponente">
-                    <div class="divTituloComponente fs-80 fw-b">MenuContext</div>
-                    <div class="divDescripcionComponente fs-24">
-                        Componente JS reutilizable para crear menús contextuales dinámicos y personalizables.
-                    </div>
-                    <div class="btn-t" style="width: 20%;" data-bs-toggle="modal"
-                        data-bs-target="#staticBackdropMenuContext">
-                        <div>
-                            Ver demo
-                        </div>
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
-                            class="bi bi-arrow-up-right" viewBox="0 0 16 16">
-                            <path fill-rule="evenodd"
-                                d="M14 2.5a.5.5 0 0 0-.5-.5h-6a.5.5 0 0 0 0 1h4.793L2.146 13.146a.5.5 0 0 0 .708.708L13 3.707V8.5a.5.5 0 0 0 1 0z" />
-                        </svg>
-                    </div>
+              </div>
+              <div class="col-sm-4 revelar">
+                <div class="tarjeta-sobre-mi superficie con-luz h-100">
+                  <span class="rotulo">Enfoque</span>
+                  <h3>Calidad técnica</h3>
                 </div>
-                <svg xmlns="http://www.w3.org/2000/svg" style="width: 30%; height: 30%; color: #F3F3F3;"
-                    fill="currentColor" class="bi bi-code-slash" viewBox="0 0 16 16">
-                    <path
-                        d="M10.478 1.647a.5.5 0 1 0-.956-.294l-4 13a.5.5 0 0 0 .956.294zM4.854 4.146a.5.5 0 0 1 0 .708L1.707 8l3.147 3.146a.5.5 0 0 1-.708.708l-3.5-3.5a.5.5 0 0 1 0-.708l3.5-3.5a.5.5 0 0 1 .708 0m6.292 0a.5.5 0 0 0 0 .708L14.293 8l-3.147 3.146a.5.5 0 0 0 .708.708l3.5-3.5a.5.5 0 0 0 0-.708l-3.5-3.5a.5.5 0 0 0-.708 0" />
+              </div>
+              <div class="col-sm-4 revelar">
+                <div class="tarjeta-sobre-mi superficie con-luz h-100">
+                  <span class="rotulo">Objetivo</span>
+                  <h3>Resolver problemas</h3>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-5">
+            <p class="frase-grande revelar" aria-hidden="true">
+              Mi <span class="texto-degradado">enfoque</span><br>y perspectiva.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HABILIDADES ============ -->
+    <section id="habilidades" class="seccion">
+      <div class="container">
+        <header class="encabezado-seccion revelar">
+          <span class="numero-seccion">04 — Habilidades</span>
+          <h2 class="titulo-seccion">Habilidades y herramientas</h2>
+        </header>
+
+        <div class="row g-3">
+          <div class="col-sm-6 col-lg-3 revelar">
+            <div class="tarjeta-habilidad superficie con-luz h-100">
+              <span class="icono-habilidad">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M8 6l-6 6 6 6M16 6l6 6-6 6M14 4l-4 16" />
                 </svg>
+              </span>
+              <h3>Lenguajes</h3>
+              <span class="rotulo">Principales</span>
+              <ul class="pastillas">
+                <li>Java</li>
+                <li>JavaScript</li>
+              </ul>
+              <span class="rotulo">Complementarios</span>
+              <ul class="pastillas">
+                <li>Swift</li>
+                <li>PHP</li>
+              </ul>
             </div>
-        </div>
-    </div>
-    <div class="screen">
-        <div class="divContenedorComponente">
-            <div class="divComponente">
-                <div class="divNumero fs-80">
-                    2
-                </div>
-                <div class="divTituloDescripcionComponente">
-                    <div class="divTituloComponente fs-80 fw-b">Ventana</div>
-                    <div class="divDescripcionComponente fs-24">
-                        Librería de ventanas modales que permite mostrar información en cuadros emergentes
-                        personalizables.
-                    </div>
-                    <div class="btn-t" style="width: 20%;" data-bs-toggle="modal"
-                        data-bs-target="#staticBackdropVentana">
-                        <div>
-                            Ver demo
-                        </div>
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
-                            class="bi bi-arrow-up-right" viewBox="0 0 16 16">
-                            <path fill-rule="evenodd"
-                                d="M14 2.5a.5.5 0 0 0-.5-.5h-6a.5.5 0 0 0 0 1h4.793L2.146 13.146a.5.5 0 0 0 .708.708L13 3.707V8.5a.5.5 0 0 0 1 0z" />
-                        </svg>
-                    </div>
-                </div>
-                <svg xmlns="http://www.w3.org/2000/svg" style="width: 30%; height: 30%; color: #F3F3F3;"
-                    fill="currentColor" class="bi bi-code-slash" viewBox="0 0 16 16">
-                    <path
-                        d="M10.478 1.647a.5.5 0 1 0-.956-.294l-4 13a.5.5 0 0 0 .956.294zM4.854 4.146a.5.5 0 0 1 0 .708L1.707 8l3.147 3.146a.5.5 0 0 1-.708.708l-3.5-3.5a.5.5 0 0 1 0-.708l3.5-3.5a.5.5 0 0 1 .708 0m6.292 0a.5.5 0 0 0 0 .708L14.293 8l-3.147 3.146a.5.5 0 0 0 .708.708l3.5-3.5a.5.5 0 0 0 0-.708l-3.5-3.5a.5.5 0 0 0-.708 0" />
+          </div>
+
+          <div class="col-sm-6 col-lg-3 revelar">
+            <div class="tarjeta-habilidad superficie con-luz h-100">
+              <span class="icono-habilidad">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3l9 5-9 5-9-5 9-5z" />
+                  <path d="M3 13l9 5 9-5" />
                 </svg>
+              </span>
+              <h3>Frameworks</h3>
+              <ul class="pastillas">
+                <li>Spring Boot</li>
+                <li>Angular</li>
+              </ul>
             </div>
-        </div>
-    </div>
-    <div class="screen">
-        <div class="divContenedorComponente">
-            <div class="divComponente">
-                <div class="divNumero fs-80">
-                    3
-                </div>
-                <div class="divTituloDescripcionComponente">
-                    <div class="divTituloComponente fs-80 fw-b">Formatear Números</div>
-                    <div class="divDescripcionComponente fs-24">
-                        Componente para formateo automático de valores numéricos en tiempo real sin dependencias
-                        externas.
-                    </div>
-                    <div class="btn-t" style="width: 20%;" data-bs-toggle="modal"
-                        data-bs-target="#staticBackdropNumeros">
-                        <div>
-                            Ver demo
-                        </div>
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
-                            class="bi bi-arrow-up-right" viewBox="0 0 16 16">
-                            <path fill-rule="evenodd"
-                                d="M14 2.5a.5.5 0 0 0-.5-.5h-6a.5.5 0 0 0 0 1h4.793L2.146 13.146a.5.5 0 0 0 .708.708L13 3.707V8.5a.5.5 0 0 0 1 0z" />
-                        </svg>
-                    </div>
-                </div>
-                <svg xmlns="http://www.w3.org/2000/svg" style="width: 30%; height: 30%; color: #F3F3F3;"
-                    fill="currentColor" class="bi bi-code-slash" viewBox="0 0 16 16">
-                    <path
-                        d="M10.478 1.647a.5.5 0 1 0-.956-.294l-4 13a.5.5 0 0 0 .956.294zM4.854 4.146a.5.5 0 0 1 0 .708L1.707 8l3.147 3.146a.5.5 0 0 1-.708.708l-3.5-3.5a.5.5 0 0 1 0-.708l3.5-3.5a.5.5 0 0 1 .708 0m6.292 0a.5.5 0 0 0 0 .708L14.293 8l-3.147 3.146a.5.5 0 0 0 .708.708l3.5-3.5a.5.5 0 0 0 0-.708l-3.5-3.5a.5.5 0 0 0-.708 0" />
+          </div>
+
+          <div class="col-sm-6 col-lg-3 revelar">
+            <div class="tarjeta-habilidad superficie con-luz h-100">
+              <span class="icono-habilidad">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <ellipse cx="12" cy="5.5" rx="7.5" ry="3" />
+                  <path d="M4.5 5.5v13c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-13M4.5 12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3" />
                 </svg>
+              </span>
+              <h3>Base de datos</h3>
+              <ul class="pastillas">
+                <li>MySQL</li>
+              </ul>
             </div>
+          </div>
+
+          <div class="col-sm-6 col-lg-3 revelar">
+            <div class="tarjeta-habilidad superficie con-luz h-100">
+              <span class="icono-habilidad">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14.7 6.3a4 4 0 0 0 5 5L21 13l-8 8-3.5-3.5 8-8-1.3-1.3a4 4 0 0 1-5-5l2.5 2.5 2-.5.5-2z" />
+                  <path d="M3 21l6.5-6.5" />
+                </svg>
+              </span>
+              <h3>Herramientas</h3>
+              <ul class="pastillas">
+                <li>Figma</li>
+                <li>Git</li>
+              </ul>
+            </div>
+          </div>
         </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ PIE ============ -->
+  <footer class="pie">
+    <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center gap-3">
+      <span>© 2026 Jonny Wicab</span>
+      <a href="#inicio" class="volver-arriba">
+        Volver arriba
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd"
+            d="M8 15a.5.5 0 0 0 .5-.5V2.707l3.146 3.147a.5.5 0 0 0 .708-.708l-4-4a.5.5 0 0 0-.708 0l-4 4a.5.5 0 1 0 .708.708L7.5 2.707V14.5a.5.5 0 0 0 .5.5" />
+        </svg>
+      </a>
     </div>
-    <div class="screen">
-        <div class="d-flex-row">
-            <div class="d-flex-col vh-100" id="contenidoSobreMi">
-                <div class="fs-40" id="sobre-mi">Sobre mí</div>
-                <div class="fs-16" style="margin-top: 58px;">
-                    <div class="texto-sobre-mi">
-                        Me interesa crear soluciones propias, explorar distintas formas de resolver problemas y
-                        construir herramientas útiles.
-                        <br>
-                        La experiencia me ha llevado a valorar la arquitectura, la mantenibilidad y las decisiones
-                        técnicas que permiten desarrollar sistemas sólidos y sostenibles a largo plazo.
-                    </div>
-                </div>
-                <div class="sobre-mi-items">
-                    <div class="sobre-mi-item">
-                        <span class="item-label">Interés</span>
-                        <h3>Diseño de software</h3>
-                    </div>
+  </footer>
 
-                    <div class="sobre-mi-item">
-                        <span class="item-label">Enfoque</span>
-                        <h3>Calidad técnica</h3>
-                    </div>
-
-                    <div class="sobre-mi-item">
-                        <span class="item-label">Objetivo</span>
-                        <h3>Resolver problemas</h3>
-                    </div>
-                </div>
-            </div>
-            <div id="asideFrase" class="fs-64 ">
-                <div>MI</div>
-                <div><strong>ENFOQUE</strong></div>
-                <div>Y</div>
-                <div>PERSPECTIVA.</div>
-            </div>
-        </div>
+  <!-- ============ VENTANA DE DEMO (una sola para todos los videos) ============ -->
+  <dialog id="ventana-demo" class="ventana-demo" aria-labelledby="titulo-demo">
+    <div class="ventana-contenido">
+      <div class="ventana-cabecera">
+        <h2 id="titulo-demo">Demo</h2>
+        <button id="cerrar-demo" class="boton-icono" type="button" aria-label="Cerrar demo">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path
+              d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z" />
+          </svg>
+        </button>
+      </div>
+      <div id="contenedor-video" class="contenedor-video">
+        <video id="video-demo" controls playsinline muted loop preload="none"></video>
+      </div>
     </div>
+  </dialog>
 
-    <div class="screen" style="gap: 60px;">
-        <div class="vh-100" style="gap: 60px;display: flex;flex-direction: column;">
-            <div class="fs-40" id="habilidades">Habilidades y Herramientas</div>
-            <div class="d-flex-row skillGroup" style="gap: 10px;">
-                <div class="skillIcon d-flex-center-el">
-                    <svg xmlns="http://www.w3.org/2000/svg" style="width: 46px; height: 46px;" fill="currentColor"
-                        class="bi bi-code-slash" viewBox="0 0 16 16">
-                        <path
-                            d="M10.478 1.647a.5.5 0 1 0-.956-.294l-4 13a.5.5 0 0 0 .956.294zM4.854 4.146a.5.5 0 0 1 0 .708L1.707 8l3.147 3.146a.5.5 0 0 1-.708.708l-3.5-3.5a.5.5 0 0 1 0-.708l3.5-3.5a.5.5 0 0 1 .708 0m6.292 0a.5.5 0 0 0 0 .708L14.293 8l-3.147 3.146a.5.5 0 0 0 .708.708l3.5-3.5a.5.5 0 0 0 0-.708l-3.5-3.5a.5.5 0 0 0-.708 0" />
-                    </svg>
-                </div>
-                <div class="skillItem d-flex-col ">
-                    Lenguajes Principales
-                    <div class="d-flex-row d-flex-center-el" style="gap: 5px; height: 100%;">
-                        <div class="skill">Java</div>
-                        <div class="skill">JavaScript</div>
-                    </div>
-                </div>
-                <div class="skillItem d-flex-col ">
-                    Lenguajes Complementarios
-                    <div class="d-flex-row d-flex-center-el" style="gap: 5px; height: 100%;">
-                        <div class="skill">Swift</div>
-                        <div class="skill">PHP</div>
-                    </div>
-                </div>
-            </div>
-            <div class="d-flex-row skillGroup" style="gap: 10px;">
-                <div class="skillIcon d-flex-center-el">
-                    <svg xmlns="http://www.w3.org/2000/svg" style="width: 46px; height: 46px;" fill="currentColor"
-                        class="bi bi-stack" viewBox="0 0 16 16">
-                        <path
-                            d="m14.12 10.163 1.715.858c.22.11.22.424 0 .534L8.267 15.34a.6.6 0 0 1-.534 0L.165 11.555a.299.299 0 0 1 0-.534l1.716-.858 5.317 2.659c.505.252 1.1.252 1.604 0l5.317-2.66zM7.733.063a.6.6 0 0 1 .534 0l7.568 3.784a.3.3 0 0 1 0 .535L8.267 8.165a.6.6 0 0 1-.534 0L.165 4.382a.299.299 0 0 1 0-.535z" />
-                        <path
-                            d="m14.12 6.576 1.715.858c.22.11.22.424 0 .534l-7.568 3.784a.6.6 0 0 1-.534 0L.165 7.968a.299.299 0 0 1 0-.534l1.716-.858 5.317 2.659c.505.252 1.1.252 1.604 0z" />
-                    </svg>
-                </div>
-                <div class="skillItem d-flex-col ">
-                    Frameworks
-                    <div class="d-flex-row d-flex-center-el" style="gap: 5px; height: 100%;">
-                        <div class="skill">Spring Boot</div>
-                        <div class="skill">Angular</div>
-                    </div>
-                </div>
-            </div>
-            <div class="d-flex-row skillGroup" style="gap: 10px;">
-                <div class="skillIcon d-flex-center-el">
-                    <svg xmlns="http://www.w3.org/2000/svg" style="width: 46px; height: 46px;" fill="currentColor"
-                        class="bi bi-database" viewBox="0 0 16 16">
-                        <path
-                            d="M4.318 2.687C5.234 2.271 6.536 2 8 2s2.766.27 3.682.687C12.644 3.125 13 3.627 13 4c0 .374-.356.875-1.318 1.313C10.766 5.729 9.464 6 8 6s-2.766-.27-3.682-.687C3.356 4.875 3 4.373 3 4c0-.374.356-.875 1.318-1.313M13 5.698V7c0 .374-.356.875-1.318 1.313C10.766 8.729 9.464 9 8 9s-2.766-.27-3.682-.687C3.356 7.875 3 7.373 3 7V5.698c.271.202.58.378.904.525C4.978 6.711 6.427 7 8 7s3.022-.289 4.096-.777A5 5 0 0 0 13 5.698M14 4c0-1.007-.875-1.755-1.904-2.223C11.022 1.289 9.573 1 8 1s-3.022.289-4.096.777C2.875 2.245 2 2.993 2 4v9c0 1.007.875 1.755 1.904 2.223C4.978 15.71 6.427 16 8 16s3.022-.289 4.096-.777C13.125 14.755 14 14.007 14 13zm-1 4.698V10c0 .374-.356.875-1.318 1.313C10.766 11.729 9.464 12 8 12s-2.766-.27-3.682-.687C3.356 10.875 3 10.373 3 10V8.698c.271.202.58.378.904.525C4.978 9.71 6.427 10 8 10s3.022-.289 4.096-.777A5 5 0 0 0 13 8.698m0 3V13c0 .374-.356.875-1.318 1.313C10.766 14.729 9.464 15 8 15s-2.766-.27-3.682-.687C3.356 13.875 3 13.373 3 13v-1.302c.271.202.58.378.904.525C4.978 12.71 6.427 13 8 13s3.022-.289 4.096-.777c.324-.147.633-.323.904-.525" />
-                    </svg>
-                </div>
-                <div class="skillItem d-flex-col ">
-                    Base de datos
-                    <div class="d-flex-row d-flex-center-el" style="gap: 5px; height: 100%;">
-                        <div class="skill">MySQL</div>
-                    </div>
-                </div>
-            </div>
-            <div class="d-flex-row skillGroup" style="gap: 10px;">
-                <div class="skillIcon d-flex-center-el">
-                    <svg xmlns="http://www.w3.org/2000/svg" style="width: 46px; height: 46px;" class="bi bi-tools"
-                        viewBox="0 0 16 16">
-                        <path
-                            d="M1 0 0 1l2.2 3.081a1 1 0 0 0 .815.419h.07a1 1 0 0 1 .708.293l2.675 2.675-2.617 2.654A3.003 3.003 0 0 0 0 13a3 3 0 1 0 5.878-.851l2.654-2.617.968.968-.305.914a1 1 0 0 0 .242 1.023l3.27 3.27a.997.997 0 0 0 1.414 0l1.586-1.586a.997.997 0 0 0 0-1.414l-3.27-3.27a1 1 0 0 0-1.023-.242L10.5 9.5l-.96-.96 2.68-2.643A3.005 3.005 0 0 0 16 3q0-.405-.102-.777l-2.14 2.141L12 4l-.364-1.757L13.777.102a3 3 0 0 0-3.675 3.68L7.462 6.46 4.793 3.793a1 1 0 0 1-.293-.707v-.071a1 1 0 0 0-.419-.814zm9.646 10.646a.5.5 0 0 1 .708 0l2.914 2.915a.5.5 0 0 1-.707.707l-2.915-2.914a.5.5 0 0 1 0-.708M3 11l.471.242.529.026.287.445.445.287.026.529L5 13l-.242.471-.026.529-.445.287-.287.445-.529.026L3 15l-.471-.242L2 14.732l-.287-.445L1.268 14l-.026-.529L1 13l.242-.471.026-.529.445-.287.287-.445.529-.026z" />
-                    </svg>
-                </div>
-                <div class="skillItem d-flex-col ">
-                    Herramientas
-                    <div class="d-flex-row d-flex-center-el" style="gap: 5px; height: 100%;">
-                        <div class="skill">Figma</div>
-                        <div class="skill">Git</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="screen"></div>
-
-
-
-    <div class="modal fade" id="staticAsistente" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
-        aria-labelledby="staticBackdropLabel" aria-hidden="true">
-        <div class="modal-dialog modal-xl">
-            <div class="modal-content">
-                <div class="modal-header">
-
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <video controls muted loop playsinline width="100%">
-
-                        <source src="videos/grabacion.webm" type="video/webm">
-
-                        Tu navegador no soporta videos HTML5.
-                    </video>
-                </div>
-            </div>
-        </div>
-    </div>
-
-
-    <div class="modal fade" id="staticBackdropMenuContext" data-bs-backdrop="static" data-bs-keyboard="false"
-        tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
-        <div class="modal-dialog modal-xl">
-            <div class="modal-content">
-                <div class="modal-header">
-
-                    <h1 class="modal-title fs-5" id="staticBackdropLabel">MenuContext</h1>
-
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <video controls muted loop playsinline width="100%">
-                        <source src="videos/menucontext.webm" type="video/webm">
-                        Tu navegador no soporta videos HTML5.
-                    </video>
-                </div>
-            </div>
-        </div>
-    </div>
-
-
-    <div class="modal fade" id="staticBackdropVentana" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
-        aria-labelledby="staticBackdropLabel" aria-hidden="true">
-        <div class="modal-dialog modal-xl">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <video controls muted loop playsinline width="100%">
-                        <source src="videos/ventana.webm" type="video/webm">
-                        Tu navegador no soporta videos HTML5.
-                    </video>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="modal fade" id="staticBackdropNumeros" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
-        aria-labelledby="staticBackdropLabel" aria-hidden="true">
-        <div class="modal-dialog modal-xl">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <video controls muted loop playsinline width="100%">
-                        <source src="videos/inputNumber.webm" type="video/webm">
-                        Tu navegador no soporta videos HTML5.
-                    </video>
-                </div>
-            </div>
-        </div>
-    </div>
-
-
-    <!-- <div class="modal fade" id="modalProyecto" tabindex="-1" aria-labelledby="tituloModal" aria-hidden="true">
-
-        <div class="modal-dialog modal-lg modal-dialog-centered">
-            <div class="modal-content">
-
-                <div class="modal-header">
-                    <h5 class="modal-title" id="tituloModal">
-                        MenuContext
-                    </h5>
-
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
-                </div>
-
-                <div class="modal-body">
-                    <p>
-                        Aquí puedes mostrar información sobre tus proyectos,
-                        imágenes, tecnologías utilizadas o enlaces.
-                    </p>
-                </div>
-
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
-                        Cerrar
-                    </button>
-                </div>
-
-            </div>
-        </div>
-    </div> -->
-    <script src="js/MainScript.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Scripts: highlight.js colorea los bloques de código; el resto es código propio -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script>
+    hljs.highlightAll();
+  </script>
+  <script src="js/tema.js"></script>
+  <script src="js/navegacion.js"></script>
+  <script src="js/animaciones.js"></script>
+  <script src="js/demo.js"></script>
 </body>
 
 </html>

@@ -1,0 +1,1456 @@
+/* ============================================================
+   ÍNDICE
+   1.  Variables y tema (claro / oscuro)
+   2.  Base
+   3.  Intro
+   4.  Navegación
+   5.  Hero
+   6.  Secciones
+   7.  Superficies y luz que sigue al ratón
+   8.  Proyecto destacado
+   9.  Arquitectura
+   10. Librerías
+   11. Bloques de código
+   12. Sobre mí
+   13. Habilidades
+   14. Pie
+   15. Ventana de demo
+   16. View Transitions (miniatura que crece y tema circular)
+   17. Animaciones de aparición
+   18. Animaciones reducidas
+   ============================================================ */
+
+
+/* ============================================================
+   1. VARIABLES Y TEMA
+   Bootstrap cambia de tema con data-bs-theme en <html>.
+   Aquí definimos nuestra paleta y la pasamos a sus variables --bs-*.
+   ============================================================ */
+
+:root {
+  --fuente-texto: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --fuente-codigo: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --alto-navegacion: 72px;
+  --radio: 20px;
+  --curva-suave: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --bs-body-font-family: var(--fuente-texto);
+}
+
+[data-bs-theme="dark"] {
+  --color-fondo: #0a0c10;
+  --color-superficie: #11141a;
+  --color-superficie-2: #171b23;
+  --color-linea: rgba(255, 255, 255, 0.08);
+  --color-linea-fuerte: rgba(255, 255, 255, 0.15);
+  --color-texto: #eceef3;
+  --color-texto-suave: #959cab;
+  --color-acento: #7f9bff;
+  --color-acento-2: #b18cff;
+  --acento-rgb: 127, 155, 255;
+  --color-sobre-acento: #0a0c10;
+  --sombra: 0 24px 60px -24px rgba(0, 0, 0, 0.7);
+  --opacidad-grano: 0.05;
+
+  --bs-body-bg: var(--color-fondo);
+  --bs-body-color: var(--color-texto);
+  --bs-heading-color: var(--color-texto);
+  --bs-border-color: var(--color-linea);
+}
+
+[data-bs-theme="light"] {
+  --color-fondo: #f6f6f3;
+  --color-superficie: #ffffff;
+  --color-superficie-2: #efefeb;
+  --color-linea: rgba(15, 18, 25, 0.08);
+  --color-linea-fuerte: rgba(15, 18, 25, 0.16);
+  --color-texto: #12141a;
+  --color-texto-suave: #596070;
+  --color-acento: #3b5bfd;
+  --color-acento-2: #7c4dff;
+  --acento-rgb: 59, 91, 253;
+  --color-sobre-acento: #ffffff;
+  --sombra: 0 24px 50px -28px rgba(20, 25, 40, 0.28);
+  --opacidad-grano: 0.035;
+
+  --bs-body-bg: var(--color-fondo);
+  --bs-body-color: var(--color-texto);
+  --bs-heading-color: var(--color-texto);
+  --bs-border-color: var(--color-linea);
+}
+
+/* En el tema oscuro se muestra el sol (para pasar a claro) y viceversa */
+[data-bs-theme="dark"] .icono-luna {
+  display: none;
+}
+
+[data-bs-theme="light"] .icono-sol {
+  display: none;
+}
+
+
+/* ============================================================
+   2. BASE
+   ============================================================ */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--alto-navegacion);
+  /* Reserva el hueco de la barra de scroll: al abrir la ventana la página no "salta" */
+  scrollbar-gutter: stable;
+}
+
+body {
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Textura de grano muy sutil sobre toda la página */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  pointer-events: none;
+  opacity: var(--opacidad-grano);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+::selection {
+  background: rgba(var(--acento-rgb), 0.3);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Mientras la ventana de demo está abierta, la página no hace scroll */
+html:has(.ventana-demo[open]) {
+  overflow: hidden;
+}
+
+.saltar-contenido {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 3000;
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  background: var(--color-acento);
+  color: var(--color-sobre-acento);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.saltar-contenido:focus {
+  top: 1rem;
+}
+
+.texto-degradado {
+  background: linear-gradient(90deg, var(--color-acento), var(--color-acento-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Botones comunes */
+.boton-principal,
+.boton-secundario {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.5rem;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.25s var(--curva-suave), box-shadow 0.25s, background-color 0.25s;
+}
+
+.boton-principal {
+  border: 0;
+  background: var(--color-acento);
+  color: var(--color-sobre-acento);
+  box-shadow: 0 12px 30px -12px rgba(var(--acento-rgb), 0.7);
+}
+
+.boton-principal:hover {
+  color: var(--color-sobre-acento);
+  transform: translateY(-2px);
+  box-shadow: 0 18px 36px -12px rgba(var(--acento-rgb), 0.8);
+}
+
+.boton-secundario {
+  border: 1px solid var(--color-linea-fuerte);
+  background: transparent;
+  color: var(--color-texto);
+}
+
+.boton-secundario:hover {
+  color: var(--color-texto);
+  background: var(--color-superficie-2);
+  transform: translateY(-2px);
+}
+
+.boton-icono {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--color-linea-fuerte);
+  background: transparent;
+  color: var(--color-texto);
+  transition: background-color 0.2s;
+}
+
+.boton-icono:hover {
+  background: var(--color-superficie-2);
+}
+
+/* Pequeña etiqueta tipo "pastilla" con el color de acento */
+.etiqueta {
+  display: inline-block;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  font-family: var(--fuente-codigo);
+  font-size: 0.72rem;
+  color: var(--color-acento);
+  background: rgba(var(--acento-rgb), 0.1);
+  border: 1px solid rgba(var(--acento-rgb), 0.25);
+}
+
+/* Texto pequeño en mayúsculas sobre tarjetas */
+.rotulo {
+  display: block;
+  margin-bottom: 0.9rem;
+  font-family: var(--fuente-codigo);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-acento);
+}
+
+
+/* ============================================================
+   3. INTRO
+   Solo se muestra si el script del <head> añadió la clase "con-intro".
+   Secuencia: las letras suben → aparece la línea y el rol → la cortina sube.
+   ============================================================ */
+
+.intro {
+  display: none;
+}
+
+.con-intro .intro {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  background: var(--color-fondo);
+  animation: cortina-sube 0.7s cubic-bezier(0.76, 0, 0.24, 1) 1.15s forwards;
+}
+
+/* Mientras dura la intro no se puede hacer scroll */
+.con-intro:not(.intro-terminada) body {
+  overflow: hidden;
+}
+
+.intro-nombre {
+  display: flex;
+  overflow: hidden;
+  font-size: clamp(2.5rem, 8vw, 5.5rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+.intro-nombre span {
+  display: inline-block;
+  transform: translateY(110%);
+  animation: letra-sube 0.6s var(--curva-suave) forwards;
+  animation-delay: calc(var(--orden) * 40ms + 0.1s);
+}
+
+.intro-linea {
+  width: 120px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-acento), var(--color-acento-2));
+  transform: scaleX(0);
+  animation: linea-crece 0.6s var(--curva-suave) 0.5s forwards;
+}
+
+.intro-rol {
+  font-family: var(--fuente-codigo);
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-texto-suave);
+  opacity: 0;
+  animation: aparecer 0.5s ease 0.6s forwards;
+}
+
+@keyframes letra-sube {
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes linea-crece {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes aparecer {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes cortina-sube {
+  to {
+    transform: translateY(-100%);
+  }
+}
+
+
+/* ============================================================
+   4. NAVEGACIÓN
+   ============================================================ */
+
+.barra-navegacion {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  height: var(--alto-navegacion);
+  border-bottom: 1px solid transparent;
+  transition: background-color 0.3s, border-color 0.3s;
+}
+
+/* Al hacer scroll la barra gana fondo translúcido (clase añadida por navegacion.js) */
+.barra-navegacion.con-fondo {
+  background: color-mix(in srgb, var(--color-fondo) 75%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-bottom-color: var(--color-linea);
+}
+
+.marca {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-texto);
+  text-decoration: none;
+}
+
+.marca:hover {
+  color: var(--color-texto);
+}
+
+.marca small {
+  font-family: var(--fuente-codigo);
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--color-texto-suave);
+}
+
+.menu {
+  display: flex;
+  gap: 2rem;
+}
+
+.menu a {
+  position: relative;
+  padding: 0.25rem 0;
+  font-size: 0.925rem;
+  font-weight: 500;
+  color: var(--color-texto-suave);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.menu a:hover,
+.menu a.activo {
+  color: var(--color-texto);
+}
+
+/* Subrayado del enlace activo */
+.menu a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-acento);
+  transform: scaleX(0);
+  transition: transform 0.3s var(--curva-suave);
+}
+
+.menu a.activo::after {
+  transform: scaleX(1);
+}
+
+/* Icono hamburguesa: dos líneas que se convierten en una X */
+.lineas-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.lineas-menu span {
+  display: block;
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform 0.3s var(--curva-suave);
+}
+
+.menu-abierto .lineas-menu span:first-child {
+  transform: translateY(3.5px) rotate(45deg);
+}
+
+.menu-abierto .lineas-menu span:last-child {
+  transform: translateY(-3.5px) rotate(-45deg);
+}
+
+/* Menú desplegable en pantallas pequeñas (por debajo de lg de Bootstrap) */
+@media (max-width: 991.98px) {
+  .menu {
+    position: fixed;
+    top: var(--alto-navegacion);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    padding: 0.5rem 1.5rem 1.5rem;
+    background: var(--color-fondo);
+    border-bottom: 1px solid var(--color-linea);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: opacity 0.25s, transform 0.25s, visibility 0.25s;
+  }
+
+  .menu a {
+    padding: 0.9rem 0;
+    font-size: 1.1rem;
+    border-bottom: 1px solid var(--color-linea);
+  }
+
+  .menu a::after {
+    display: none;
+  }
+
+  .menu-abierto .menu {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  .menu-abierto .barra-navegacion {
+    background: var(--color-fondo);
+    border-bottom-color: var(--color-linea);
+  }
+}
+
+
+/* ============================================================
+   5. HERO
+   ============================================================ */
+
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 120px 0 110px;
+  overflow: hidden;
+}
+
+.hero-fondo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Cuadrícula que se desvanece hacia los bordes */
+.hero-cuadricula {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--color-linea) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-linea) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 35%, #000 30%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 35%, #000 30%, transparent 75%);
+}
+
+.hero-resplandor {
+  position: absolute;
+  top: -35%;
+  right: -15%;
+  width: min(900px, 90vw);
+  aspect-ratio: 1;
+  background: radial-gradient(circle, rgba(var(--acento-rgb), 0.22), transparent 60%);
+  filter: blur(20px);
+}
+
+.antetitulo {
+  margin-bottom: 1.5rem;
+  font-family: var(--fuente-codigo);
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-texto-suave);
+}
+
+.titulo-principal {
+  margin-bottom: 2rem;
+  font-size: clamp(3.2rem, 10vw, 8rem);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 0.92;
+}
+
+.texto-intro {
+  max-width: 40rem;
+  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+  line-height: 1.7;
+  color: var(--color-texto-suave);
+}
+
+.texto-intro strong {
+  font-weight: 600;
+  color: var(--color-texto);
+}
+
+.hero-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+  margin: 3rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--fuente-codigo);
+  font-size: 0.85rem;
+  color: var(--color-texto-suave);
+}
+
+.hero-stack li::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 0.6rem;
+  border-radius: 50%;
+  background: var(--color-acento);
+  vertical-align: middle;
+}
+
+/* Entrada escalonada de los elementos del hero */
+.hero-entrada {
+  animation: entrada-hero 0.9s var(--curva-suave) both;
+  animation-delay: calc(var(--orden) * 90ms + 0.1s);
+}
+
+/* Si hay intro, el hero espera a que la cortina suba */
+.con-intro .hero-entrada {
+  animation-delay: calc(var(--orden) * 90ms + 1.5s);
+}
+
+@keyframes entrada-hero {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.indicador-scroll {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  transform: translateX(-50%);
+  font-family: var(--fuente-codigo);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-texto-suave);
+  text-decoration: none;
+}
+
+.indicador-scroll i {
+  display: block;
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(var(--color-acento), transparent);
+  transform-origin: top;
+  animation: linea-scroll 2s ease-in-out infinite;
+}
+
+@keyframes linea-scroll {
+  0% {
+    transform: scaleY(0);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scaleY(1);
+    opacity: 0;
+  }
+}
+
+/* En pantallas bajas el indicador taparía el contenido */
+@media (max-height: 700px) {
+  .indicador-scroll {
+    display: none;
+  }
+}
+
+
+/* ============================================================
+   6. SECCIONES
+   ============================================================ */
+
+.seccion {
+  padding: clamp(5rem, 11vw, 8.5rem) 0;
+}
+
+.encabezado-seccion {
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.numero-seccion {
+  display: block;
+  margin-bottom: 1rem;
+  font-family: var(--fuente-codigo);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-acento);
+}
+
+.titulo-seccion {
+  margin: 0;
+  font-size: clamp(2.2rem, 5.5vw, 4rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+}
+
+.intro-seccion {
+  max-width: 42rem;
+  margin-top: 1.25rem;
+  font-size: 1.075rem;
+  line-height: 1.7;
+  color: var(--color-texto-suave);
+}
+
+
+/* ============================================================
+   7. SUPERFICIES Y LUZ QUE SIGUE AL RATÓN
+   animaciones.js escribe --x y --y con la posición del ratón dentro de la tarjeta.
+   ::before pinta un brillo suave; ::after ilumina solo el borde.
+   ============================================================ */
+
+.superficie {
+  position: relative;
+  background: var(--color-superficie);
+  border: 1px solid var(--color-linea);
+  border-radius: var(--radio);
+}
+
+.con-luz::before,
+.con-luz::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+
+.con-luz::before {
+  z-index: 1;
+  background: radial-gradient(420px circle at var(--x, 50%) var(--y, 50%), rgba(var(--acento-rgb), 0.1), transparent 45%);
+}
+
+/* El borde iluminado: un degradado recortado con máscara para que solo quede 1px */
+.con-luz::after {
+  z-index: 2;
+  padding: 1px;
+  background: radial-gradient(280px circle at var(--x, 50%) var(--y, 50%), rgba(var(--acento-rgb), 0.65), transparent 50%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+  .con-luz:hover::before,
+  .con-luz:hover::after {
+    opacity: 1;
+  }
+}
+
+
+/* ============================================================
+   8. PROYECTO DESTACADO
+   ============================================================ */
+
+/* Los botones con miniatura: se quita el estilo de botón por defecto */
+.marco-navegador,
+.tarjeta-miniatura {
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+  box-shadow: var(--sombra);
+}
+
+.barra-navegador {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.75rem 1rem;
+  background: var(--color-superficie-2);
+  border-bottom: 1px solid var(--color-linea);
+}
+
+.punto {
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-linea-fuerte);
+}
+
+.direccion-navegador {
+  margin: 0 auto;
+  padding: 0.2rem 1rem;
+  border-radius: 999px;
+  background: var(--color-fondo);
+  font-family: var(--fuente-codigo);
+  font-size: 0.72rem;
+  color: var(--color-texto-suave);
+}
+
+/* Miniatura: el video detenido en un fotograma */
+.miniatura {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: #000;
+}
+
+.miniatura video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--curva-suave);
+}
+
+.miniatura::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.35), transparent 50%);
+}
+
+.boton-demo:hover .miniatura video {
+  transform: scale(1.03);
+}
+
+.boton-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  margin: -34px 0 0 -34px;
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  transition: transform 0.35s var(--curva-suave), background-color 0.35s;
+}
+
+.boton-play svg {
+  margin-left: 3px;
+}
+
+.boton-demo:hover .boton-play {
+  transform: scale(1.1);
+  background: var(--color-acento);
+}
+
+.titulo-proyecto {
+  margin: 1.25rem 0 1rem;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.descripcion-proyecto {
+  line-height: 1.75;
+  color: var(--color-texto-suave);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chips li {
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-linea-fuerte);
+  background: var(--color-superficie);
+  font-size: 0.85rem;
+}
+
+.caso-estudio {
+  margin-top: clamp(3rem, 6vw, 5rem);
+}
+
+.tarjeta-caso {
+  padding: 1.6rem;
+}
+
+.tarjeta-caso p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--color-texto-suave);
+}
+
+
+/* ============================================================
+   9. ARQUITECTURA
+   Escritorio: nodos en fila con conectores horizontales.
+   Móvil: nodos en columna con conectores verticales.
+   Los conectores se dibujan cuando el bloque recibe la clase "visible".
+   ============================================================ */
+
+.arquitectura {
+  margin-top: 1.5rem;
+  padding: clamp(1.75rem, 4vw, 3rem);
+}
+
+.arquitectura-encabezado {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.arquitectura-encabezado .rotulo {
+  margin: 0;
+}
+
+.arquitectura-encabezado p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--color-texto-suave);
+}
+
+.flujo {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nodo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 0.75rem;
+  text-align: center;
+}
+
+.nodo-icono {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 1rem;
+  border-radius: 16px;
+  color: var(--color-acento);
+  background: var(--color-superficie-2);
+  border: 1px solid var(--color-linea-fuerte);
+}
+
+.nodo-texto strong {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 1rem;
+}
+
+.nodo-texto span {
+  display: block;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--color-texto-suave);
+}
+
+/* Conector: va del borde del icono de este nodo al borde del icono del siguiente */
+.nodo:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 28px;
+  left: calc(50% + 36px);
+  width: calc(100% - 72px);
+  height: 1px;
+  background: linear-gradient(90deg, var(--color-acento), var(--color-acento-2));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.7s ease;
+  transition-delay: calc(var(--orden) * 0.2s + 0.2s);
+}
+
+.arquitectura.visible .nodo::before {
+  transform: none;
+}
+
+/* Pulso: un punto de luz que recorre cada conector */
+.nodo:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 25px;
+  left: calc(50% + 36px);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-acento);
+  box-shadow: 0 0 10px var(--color-acento);
+  opacity: 0;
+}
+
+.arquitectura.visible .nodo:not(:last-child)::after {
+  animation: pulso-horizontal 3s linear infinite;
+  animation-delay: calc(var(--orden) * 0.6s + 1.4s);
+}
+
+@keyframes pulso-horizontal {
+  0% {
+    left: calc(50% + 36px);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  85% {
+    opacity: 1;
+  }
+
+  100% {
+    left: calc(150% - 43px);
+    opacity: 0;
+  }
+}
+
+.arquitectura-retorno {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  margin: 2.5rem 0 0;
+  padding-top: 1.5rem;
+  border-top: 1px dashed var(--color-linea-fuerte);
+  font-size: 0.9rem;
+  color: var(--color-texto-suave);
+}
+
+.arquitectura-retorno svg {
+  flex-shrink: 0;
+  color: var(--color-acento);
+}
+
+@media (max-width: 991.98px) {
+  .flujo {
+    grid-template-columns: 1fr;
+  }
+
+  .nodo {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 0 0 1.75rem;
+    text-align: left;
+  }
+
+  .nodo-icono {
+    margin: 0;
+  }
+
+  .nodo-texto {
+    padding-top: 0.4rem;
+  }
+
+  .nodo:not(:last-child)::before {
+    top: 64px;
+    left: 28px;
+    width: 1px;
+    height: calc(100% - 64px);
+    background: linear-gradient(var(--color-acento), var(--color-acento-2));
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+
+  .nodo:not(:last-child)::after {
+    top: 64px;
+    left: 25px;
+  }
+
+  .arquitectura.visible .nodo:not(:last-child)::after {
+    animation-name: pulso-vertical;
+  }
+
+  .arquitectura-retorno {
+    justify-content: flex-start;
+  }
+}
+
+@keyframes pulso-vertical {
+  0% {
+    top: 64px;
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  85% {
+    opacity: 1;
+  }
+
+  100% {
+    top: calc(100% - 7px);
+    opacity: 0;
+  }
+}
+
+
+/* ============================================================
+   10. LIBRERÍAS
+   ============================================================ */
+
+.libreria {
+  margin-top: 0;
+}
+
+.libreria+.libreria {
+  margin-top: clamp(4rem, 9vw, 7rem);
+}
+
+.tarjeta-miniatura {
+  padding: 0.6rem;
+}
+
+.tarjeta-miniatura .miniatura {
+  border-radius: 12px;
+}
+
+.libreria-meta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+/* Número grande solo con contorno */
+.numero-libreria {
+  font-size: clamp(3rem, 6vw, 4.5rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--color-texto-suave);
+  opacity: 0.6;
+}
+
+.titulo-libreria {
+  margin-bottom: 0.75rem;
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+
+.descripcion-libreria {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--color-texto-suave);
+}
+
+.boton-enlace {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  color: var(--color-acento);
+  transition: gap 0.25s var(--curva-suave);
+}
+
+.boton-enlace:hover {
+  gap: 0.8rem;
+}
+
+
+/* ============================================================
+   11. BLOQUES DE CÓDIGO
+   Los colores de sintaxis los pone highlight.js (tema github-dark).
+   El bloque es oscuro en ambos temas, como un editor.
+   ============================================================ */
+
+.bloque-codigo {
+  margin: 1.5rem 0;
+  overflow: hidden;
+  background: #0d1117;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+}
+
+.barra-codigo {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0.65rem 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.barra-codigo .punto {
+  width: 9px;
+  height: 9px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.barra-codigo span {
+  margin-left: 0.6rem;
+  font-family: var(--fuente-codigo);
+  font-size: 0.75rem;
+  color: #8b949e;
+}
+
+.bloque-codigo pre {
+  max-height: 340px;
+  margin: 0;
+  overflow: auto;
+  font-family: var(--fuente-codigo);
+  font-size: 0.82rem;
+  line-height: 1.7;
+}
+
+.bloque-codigo pre code.hljs {
+  padding: 1.1rem 1.25rem;
+  background: transparent;
+}
+
+
+/* ============================================================
+   12. SOBRE MÍ
+   ============================================================ */
+
+.sobre-mi-texto p {
+  font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+  line-height: 1.75;
+  color: var(--color-texto-suave);
+}
+
+.tarjeta-sobre-mi {
+  padding: 1.5rem;
+}
+
+.tarjeta-sobre-mi h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.frase-grande {
+  margin: 0;
+  font-size: clamp(2.6rem, 6vw, 5rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+@media (min-width: 992px) {
+  .frase-grande {
+    padding-top: 4rem;
+    text-align: right;
+  }
+}
+
+
+/* ============================================================
+   13. HABILIDADES
+   ============================================================ */
+
+.tarjeta-habilidad {
+  padding: 1.6rem;
+}
+
+.icono-habilidad {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 1.25rem;
+  border-radius: 14px;
+  color: var(--color-acento);
+  background: rgba(var(--acento-rgb), 0.1);
+}
+
+.tarjeta-habilidad h3 {
+  margin-bottom: 1rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.tarjeta-habilidad .rotulo {
+  margin: 0.75rem 0 0.5rem;
+  color: var(--color-texto-suave);
+}
+
+.pastillas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pastillas li {
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-linea);
+  background: var(--color-superficie-2);
+  font-size: 0.85rem;
+}
+
+
+/* ============================================================
+   14. PIE
+   ============================================================ */
+
+.pie {
+  padding: 2rem 0;
+  border-top: 1px solid var(--color-linea);
+  font-size: 0.9rem;
+  color: var(--color-texto-suave);
+}
+
+.volver-arriba {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--color-texto-suave);
+  text-decoration: none;
+}
+
+.volver-arriba:hover {
+  color: var(--color-texto);
+}
+
+
+/* ============================================================
+   15. VENTANA DE DEMO
+   ============================================================ */
+
+.ventana-demo {
+  width: min(1100px, calc(100vw - 2rem));
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-texto);
+  overflow: visible;
+}
+
+.ventana-demo::backdrop {
+  background: rgba(5, 7, 10, 0.75);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.ventana-contenido {
+  overflow: hidden;
+  background: var(--color-superficie);
+  border: 1px solid var(--color-linea-fuerte);
+  border-radius: var(--radio);
+  box-shadow: 0 40px 120px -30px rgba(0, 0, 0, 0.8);
+}
+
+.ventana-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1rem 0.85rem 1.4rem;
+  border-bottom: 1px solid var(--color-linea);
+}
+
+.ventana-cabecera h2 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.contenedor-video {
+  max-height: calc(100vh - 140px);
+  background: #000;
+}
+
+.contenedor-video video {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Apertura con fundido: se usa cuando no hay View Transitions (clase puesta por demo.js) */
+.ventana-demo.con-fundido[open] .ventana-contenido {
+  animation: ventana-aparece 0.35s var(--curva-suave);
+}
+
+.ventana-demo.con-fundido[open]::backdrop {
+  animation: aparecer-desde-cero 0.35s ease;
+}
+
+@keyframes ventana-aparece {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(10px);
+  }
+}
+
+@keyframes aparecer-desde-cero {
+  from {
+    opacity: 0;
+  }
+}
+
+
+/* ============================================================
+   16. VIEW TRANSITIONS
+   ============================================================ */
+
+/* Miniatura que crece hasta la ventana (y vuelve al cerrar) */
+::view-transition-group(video-demo) {
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Cambio de tema: se quita el fundido por defecto porque tema.js anima un círculo */
+.cambiando-tema::view-transition-old(root),
+.cambiando-tema::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+
+/* ============================================================
+   17. ANIMACIONES DE APARICIÓN
+   Solo si hay JavaScript (clase "js" en <html>): si no, todo se ve sin animar.
+   ============================================================ */
+
+.js .revelar {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s ease, transform 0.8s var(--curva-suave);
+}
+
+.js .revelar.visible {
+  opacity: 1;
+  transform: none;
+}
+
+
+/* ============================================================
+   18. ANIMACIONES REDUCIDAS
+   Si el usuario lo pide en su sistema, se quitan movimientos y transiciones.
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+
+  .js .revelar {
+    opacity: 1;
+    transform: none;
+  }
+}
